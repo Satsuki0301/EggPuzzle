@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BoxControll : MonoBehaviour
 {
@@ -6,12 +7,15 @@ public class BoxControll : MonoBehaviour
     private int count = 0;
     private PlayerControll playerControll;
     private Rigidbody2D rigidbody2D;
+    private Image image;
+    public Sprite newimage;
 
 
     void Start()
     {
         playerControll = GameObject.Find("Player").GetComponent<PlayerControll>();
         rigidbody2D = GetComponent<Rigidbody2D>();
+        image = GetComponent<Image>();
         
     }
 
@@ -28,7 +32,8 @@ public class BoxControll : MonoBehaviour
             //卵
             case 1:
                 Debug.Log(1);
-                //egg();
+
+                egg();
                 break;
             //オタマジャクシ
             case 2:
@@ -52,7 +57,8 @@ public class BoxControll : MonoBehaviour
     }
 
     private void egg() {
-        rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX;
+        image.sprite = newimage;
+        //rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX;
     }
 
     private void Tadpole() {
@@ -60,9 +66,8 @@ public class BoxControll : MonoBehaviour
     }
 
     private void frog() {
-        rigidbody2D.constraints = RigidbodyConstraints2D.None;
+        rigidbody2D.constraints = RigidbodyConstraints2D.FreezeRotation;
         rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX;
-        //rigidbody2D.constraints = RigidbodyConstraints2D.FreezePosition;
     }
 
 }
