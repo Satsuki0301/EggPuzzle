@@ -18,6 +18,7 @@ public class PlayerControll : MonoBehaviour
 
     [SerializeField] private Sprite[] work;
     [SerializeField] private Sprite stop;
+    [SerializeField] private Sprite spon;
 
 
 
@@ -87,6 +88,8 @@ public class PlayerControll : MonoBehaviour
         pos.y += chooseY;
         Instantiate(box,pos,Quaternion.identity);
         cnt++;
+        spriteRenderer.sprite = spon;
+
     }
 
     public int Setter()

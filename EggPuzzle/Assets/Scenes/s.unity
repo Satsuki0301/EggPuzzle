@@ -119,37 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &416376213
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 416376214}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &416376214
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 416376213}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.21001509, y: -2.5498114, z: -119.02783}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1394232345
 GameObject:
   m_ObjectHideFlags: 0
@@ -461,6 +430,7 @@ MonoBehaviour:
   - {fileID: 4744305237393580849, guid: 60b6896b518a0b640a787cf290269273, type: 3}
   - {fileID: 5763744951326180131, guid: 60b6896b518a0b640a787cf290269273, type: 3}
   stop: {fileID: -2070698592611176719, guid: 60b6896b518a0b640a787cf290269273, type: 3}
+  spon: {fileID: 5300260782657724248, guid: 60b6896b518a0b640a787cf290269273, type: 3}
 --- !u!50 &2093119537
 Rigidbody2D:
   serializedVersion: 5
@@ -611,4 +581,3 @@ SceneRoots:
   - {fileID: 1394232348}
   - {fileID: 2093119540}
   - {fileID: 1939447163}
-  - {fileID: 416376214}
