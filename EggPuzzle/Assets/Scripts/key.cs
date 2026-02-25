@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class KeyControl : MonoBehaviour
+public class Key : MonoBehaviour
 {
 
     private Rigidbody2D rigid2D;
@@ -18,7 +18,7 @@ public class KeyControl : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.tag == "Player")
         {
             Destroy(gameObject);
         }
