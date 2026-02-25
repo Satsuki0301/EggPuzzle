@@ -4,6 +4,7 @@ public class BoxControll : MonoBehaviour
 {
     private int cnt = 0;
     private int count = 0;
+    private float speed = 0.01f;
     private PlayerControll playerControll;
     private Rigidbody2D rigidbody2D;
     private SpriteRenderer image;
@@ -63,6 +64,7 @@ public class BoxControll : MonoBehaviour
     private void Tadpole() {
         image.sprite = TadpoleImage;
         rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
+        transform.Translate(-speed, 0, 0);
     }
 
     private void Frog() {
@@ -70,5 +72,11 @@ public class BoxControll : MonoBehaviour
         rigidbody2D.constraints = RigidbodyConstraints2D.FreezeRotation;
         rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX;
     }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(cnt == 3)
+        {
 
+        }
+    }
 }
