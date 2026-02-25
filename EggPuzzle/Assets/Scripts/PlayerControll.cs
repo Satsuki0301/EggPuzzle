@@ -7,13 +7,24 @@ public class PlayerControll : MonoBehaviour
 {
 
     [SerializeField]private GameObject box;
+    //歩くスピード
     [SerializeField]private float speed;
+
     private Rigidbody2D rigid2D;
+    private SpriteRenderer spriteRenderer;
+
     private int cnt = 0;
+    private float workcnt = 0;
+
+    [SerializeField] private Sprite[] work;
+    [SerializeField] private Sprite stop;
+
+
 
     void Start()
     {
         rigid2D = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void FixedUpdate()
@@ -30,16 +41,24 @@ public class PlayerControll : MonoBehaviour
         if (Input.GetKey(KeyCode.A))
         {
             transform.Translate(-speed,0,0);
-        }
-        if (Input.GetKey(KeyCode.D))
+            spriteRenderer.flipX = true;
+            workMosyon();
+
+        }else if (Input.GetKey(KeyCode.D))
         {
-            transform.Translate(speed,0,0);
+            transform.Translate(speed, 0, 0);
+            spriteRenderer.flipX = false;
+            workMosyon();
+        }
+        else
+        {
+            spriteRenderer.sprite = stop;
         }
 
         //box生成
         if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
-            CreateBox(-1,0);
+            CreateBox(-1, 0);
         }
         if (Input.GetKeyDown(KeyCode.RightArrow))
         {
@@ -53,6 +72,12 @@ public class PlayerControll : MonoBehaviour
         {
             CreateBox(0,-1);
         }
+    }
+
+    private void workMosyon()
+    {
+        spriteRenderer.sprite = work[(int)workcnt % 4];
+        workcnt+=0.03f;
     }
 
     private void CreateBox(int chooseX,int chooseY)
