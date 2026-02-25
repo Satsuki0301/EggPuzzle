@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class BoxControll : MonoBehaviour
 {
@@ -7,15 +6,16 @@ public class BoxControll : MonoBehaviour
     private int count = 0;
     private PlayerControll playerControll;
     private Rigidbody2D rigidbody2D;
-    private Image image;
-    public Sprite newimage;
+    private SpriteRenderer image;
+    [SerializeField] Sprite TadpoleImage;
+    [SerializeField] Sprite FrogImage;
 
 
     void Start()
     {
         playerControll = GameObject.Find("Player").GetComponent<PlayerControll>();
         rigidbody2D = GetComponent<Rigidbody2D>();
-        image = GetComponent<Image>();
+        image = gameObject.GetComponent<SpriteRenderer>();
         
     }
 
@@ -32,7 +32,6 @@ public class BoxControll : MonoBehaviour
             //卵
             case 1:
                 Debug.Log(1);
-
                 egg();
                 break;
             //オタマジャクシ
@@ -43,11 +42,11 @@ public class BoxControll : MonoBehaviour
             //変える
             case 3:
                 Debug.Log(3);
-                frog();
+                Frog();
                 break;
 
             case 4:
-                Destroy(gameObject);
+                //Destroy(gameObject);
                 break;
         }
         
@@ -57,15 +56,17 @@ public class BoxControll : MonoBehaviour
     }
 
     private void egg() {
-        image.sprite = newimage;
+        
         //rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX;
     }
 
     private void Tadpole() {
+        image.sprite = TadpoleImage;
         rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
     }
 
-    private void frog() {
+    private void Frog() {
+        image.sprite = FrogImage;
         rigidbody2D.constraints = RigidbodyConstraints2D.FreezeRotation;
         rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX;
     }
