@@ -89,7 +89,6 @@ public class PlayerControll : MonoBehaviour
         Instantiate(box,pos,Quaternion.identity);
         cnt++;
         spriteRenderer.sprite = spon;
-
     }
 
     public int Setter()
