@@ -7,6 +7,14 @@ public class HayatoS : MonoBehaviour
     private Rigidbody2D rigid2D;
     private int cnt = 0;
 
+    void FixedUpdate()
+    {
+        if (Input.GetKey(KeyCode.Space) && rigid2D.linearVelocityY == 0)
+        {
+            rigid2D.AddForce(transform.up * 300);
+        }
+    }
+
     void Start()
     {
         rigid2D = GetComponent<Rigidbody2D>();
