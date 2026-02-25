@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 765722307}
   m_Layer: 0
   m_Name: Tilemap
-  m_TagString: Untagged
+  m_TagString: Tile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1252,6 +1252,7 @@ MonoBehaviour:
   - {fileID: 4744305237393580849, guid: 60b6896b518a0b640a787cf290269273, type: 3}
   - {fileID: 5763744951326180131, guid: 60b6896b518a0b640a787cf290269273, type: 3}
   stop: {fileID: -2070698592611176719, guid: 60b6896b518a0b640a787cf290269273, type: 3}
+  spon: {fileID: 0}
 --- !u!50 &1295665957
 Rigidbody2D:
   serializedVersion: 5
