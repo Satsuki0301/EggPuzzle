@@ -4,9 +4,13 @@
 TagManager:
   serializedVersion: 3
   tags:
+<<<<<<< HEAD
   - Tile
   - Flogs
   - Needle
+=======
+  - a
+>>>>>>> origin/takahito
   layers:
   - Default
   - TransparentFX
