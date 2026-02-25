@@ -26,6 +26,12 @@ public class ButtonControll : MonoBehaviour
         SceneManager.LoadScene("s");
     }
 
+    public void restartBtn()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
+    }
+
     void Start()
     {
         
