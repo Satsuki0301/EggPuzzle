@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class needle : MonoBehaviour
+public class Needle : MonoBehaviour
 {
 
     private Rigidbody2D rigid2D;
@@ -22,7 +22,8 @@ public class needle : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            Destroy(player);
+            //Destroy(player);
+            player.transform.position = Vector3.zero;
         }
     }
 

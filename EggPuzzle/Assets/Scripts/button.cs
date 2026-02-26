@@ -2,12 +2,14 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 
-public class button : MonoBehaviour
+public class Button : MonoBehaviour
 {
 
     private Rigidbody2D rigid2D;
     private SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite push;
+
+    private bool buttonFlg = false;
 
     void Start()
     {
@@ -23,12 +25,15 @@ public class button : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.tag == "Player")
+        if (collision.gameObject.tag != "Tile")
         {
             spriteRenderer.sprite = push;
-            //transform.localPosition = new Vector3(0, (float)-0.07, 0);
+            if (buttonFlg == false)
+            {
+                transform.Translate(0, (float)-0.07, 0);
+                buttonFlg = true;
+            }
         }
-            //vect.y -= (float)100;
     }
 
 }
