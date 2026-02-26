@@ -1,4 +1,4 @@
-using UnityEditor.SearchService;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -23,7 +23,7 @@ public class ButtonControll : MonoBehaviour
 
     public void Stage1Btn()
     {
-        SceneManager.LoadScene("s");
+        SceneManager.LoadScene("stage1");
     }
 
     public void restartBtn()
