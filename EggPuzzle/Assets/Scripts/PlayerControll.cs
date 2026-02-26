@@ -17,7 +17,7 @@ public class PlayerControll : MonoBehaviour
     [SerializeField] private Sprite stop;
     [SerializeField] private Sprite spon;
 
-    private int eggMax = 3;
+    [SerializeField ]private int eggMax;
     private int eggSum = 0;
 
     private void OnCollisionEnter2D(Collision2D collision)
