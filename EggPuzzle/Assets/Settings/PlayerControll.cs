@@ -1,14 +1,11 @@
-using System;
-using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerControll : MonoBehaviour
 {
 
-    [SerializeField]private GameObject box;
+    [SerializeField] private GameObject box;
     //歩くスピード
-    [SerializeField]private float speed;
+    [SerializeField] private float speed;
 
     private Rigidbody2D rigid2D;
     private SpriteRenderer spriteRenderer;
@@ -20,7 +17,10 @@ public class PlayerControll : MonoBehaviour
     [SerializeField] private Sprite stop;
     [SerializeField] private Sprite spon;
 
-
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        
+    }
 
     void Start()
     {
@@ -30,9 +30,9 @@ public class PlayerControll : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (Input.GetKey(KeyCode.Space) && rigid2D.linearVelocityY == 0)
+        if (Input.GetKey(KeyCode.Space) && rigid2D.linearVelocityY <= 0.01 && rigid2D.linearVelocityY >= -0.01)
         {
-            rigid2D.AddForce(transform.up*300);
+            rigid2D.AddForce(transform.up * 250);
         }
     }
 
@@ -41,11 +41,12 @@ public class PlayerControll : MonoBehaviour
         //横移動
         if (Input.GetKey(KeyCode.A))
         {
-            transform.Translate(-speed,0,0);
+            transform.Translate(-speed, 0, 0);
             spriteRenderer.flipX = true;
             workMosyon();
 
-        }else if (Input.GetKey(KeyCode.D))
+        }
+        else if (Input.GetKey(KeyCode.D))
         {
             transform.Translate(speed, 0, 0);
             spriteRenderer.flipX = false;
@@ -63,30 +64,30 @@ public class PlayerControll : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.RightArrow))
         {
-            CreateBox(1,0);
+            CreateBox(1, 0);
         }
         if (Input.GetKeyDown(KeyCode.UpArrow))
         {
-            CreateBox(0,1);
+            CreateBox(0, 1);
         }
         if (Input.GetKeyDown(KeyCode.DownArrow))
         {
-            CreateBox(0,-1);
+            CreateBox(0, -1);
         }
     }
 
     private void workMosyon()
     {
         spriteRenderer.sprite = work[(int)workcnt % 4];
-        workcnt+=0.03f;
+        workcnt += 0.03f;
     }
 
-    private void CreateBox(int chooseX,int chooseY)
+    private void CreateBox(int chooseX, int chooseY)
     {
         Vector3 pos = gameObject.transform.position;
-        pos.x += chooseX;
-        pos.y += chooseY;
-        Instantiate(box,pos,Quaternion.identity);
+        Vector3 vector3 = new Vector3(pos.x + -chooseX, pos.y + -chooseY, pos.z);
+        gameObject.transform.position = vector3;
+        Instantiate(box, pos, Quaternion.identity);
         cnt++;
         spriteRenderer.sprite = spon;
     }

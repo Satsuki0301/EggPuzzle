@@ -9,11 +9,14 @@ EditorBuildSettings:
     path: Assets/Scenes/StartScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
-    path: Assets/Scenes/s.unity
+    path: Assets/Scenes/Stage1.unity
     guid: f57a91e60417a8d48b461444f9ee35f2
   - enabled: 1
     path: Assets/Scenes/StageSelectScene.unity
     guid: aa7dae76d137fcd4d9606c195e249d6d
+  - enabled: 1
+    path: Assets/Scenes/OperationScene.unity
+    guid: 0fa077175f416f44eb5d72be2973837b
   - enabled: 1
     path: Assets/Scenes/Tutorial Map.unity
     guid: 04b1a3c155f323146a1cb733cb8ed4ae

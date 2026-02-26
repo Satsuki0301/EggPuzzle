@@ -32,6 +32,18 @@ public class ButtonControll : MonoBehaviour
 
     }
 
+    public void OperationGuideBtn()
+    {
+        SceneManager.LoadScene("OperationScene");
+
+    }
+
+    public void StartSceneBtn()
+    {
+        SceneManager.LoadScene("StartScene");
+
+    }
+
     void Start()
     {
         
