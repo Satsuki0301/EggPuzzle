@@ -7,7 +7,8 @@ public class Button : MonoBehaviour
 
     private Rigidbody2D rigid2D;
     private SpriteRenderer spriteRenderer;
-    [SerializeField] private Sprite push;
+    [SerializeField] private Sprite on;
+    [SerializeField] private Sprite off;
 
     private bool buttonFlg = false;
 
@@ -23,11 +24,11 @@ public class Button : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.gameObject.tag != "Tile")
         {
-            spriteRenderer.sprite = push;
+            spriteRenderer.sprite = on;
             if (buttonFlg == false)
             {
                 transform.Translate(0, (float)-0.07, 0);
@@ -36,4 +37,22 @@ public class Button : MonoBehaviour
         }
     }
 
-}
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag != "Tile")
+        {
+            spriteRenderer.sprite = off;
+            if (buttonFlg == true)
+            {
+                transform.Translate(0, (float)0.07, 0);
+                buttonFlg = false;
+            }
+        }
+    }
+
+    public bool buttonFlg2()
+    {
+        return buttonFlg;
+    }
+
+ }
