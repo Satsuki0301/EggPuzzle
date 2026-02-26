@@ -1,10 +1,8 @@
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class ButtonControll : MonoBehaviour
 {
-    
     public void StartBtn()
     {
         SceneManager.LoadScene("StageSelectScene");
@@ -13,7 +11,6 @@ public class ButtonControll : MonoBehaviour
     public void EndBtn()
     {
         Application.Quit();//ゲームプレイ終了
-        UnityEditor.EditorApplication.isPlaying = false;//ゲームプレイ終了
     }
 
     public void TutorialBtn()

@@ -24,6 +24,7 @@ public class PlayerControll : MonoBehaviour
 
     void Start()
     {
+        Application.targetFrameRate = 60;
         rigid2D = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
     }

@@ -76,7 +76,10 @@ public class BoxControll : MonoBehaviour
     {
         if (cnt == 2)
         {
-            collision.gameObject.transform.Translate(speed * 6, 0, 0);
+            if (collision.gameObject.tag == "Player")
+            {
+                collision.gameObject.transform.Translate(speed * 6, 0, 0);
+            }
         }
     }
 
