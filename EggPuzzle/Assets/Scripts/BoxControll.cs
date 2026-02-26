@@ -26,108 +26,82 @@ public class BoxControll : MonoBehaviour
         int value = playerControll.Setter();
         if (count != value)
         {
-            count = value;
-            cnt++;
+                count = value;
+                cnt++;
         }
         switch (cnt)
         {
             //卵
             case 1:
-                Debug.Log(1);
-                egg();
                 break;
             //オタマジャクシ
             case 2:
-                Debug.Log(2);
                 Tadpole();
                 break;
             //変える
             case 3:
-                Debug.Log(3);
                 Frog();
                 break;
-
-            case 4:
-                //Destroy(gameObject);
+            default:
                 break;
         }
-        
-        
-
-        
-    }
-
-    private void egg() {
-        
-        //rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX;
     }
 
     private void Tadpole() {
         image.sprite = TadpoleImage;
         rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
+        gameObject.tag = "tadpole";
         transform.Translate(speed, 0, 0);
     }
 
     private void Frog() {
         image.sprite = FrogImage;
         rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
-        //rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX;
-        //rigidbody2D.constraints = RigidbodyConstraints2D.FreezeRotation;
+        gameObject.tag = "frog";
 
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-
-
         if (cnt == 2)
         {
-            if (collision.gameObject.tag == "a") 
+            if(collision.gameObject.tag != "Player")
             {
                 speed *= -1;
             }
-
+            
         }
+    }
 
-        //if (cnt >= 3)
-        //{
-        //    if(collision.gameObject.tag == "Player")
-        //    {
-        //        //for(int i = 0; i < 5; i++)
-        //        //{
-        //        //    //transform.Translate(0, 1, 0);
-        //        //rigidbody2D.AddForce(transform.up * 100);
-
-        //        //}
-        //        if(rigidbody2D.linearVelocityY < maxwalkSpeed)
-        //        {
-        //            rigidbody2D.AddForce(transform.up * 1000);
-        //        }
-        //    }
-        //}
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (cnt == 2)
+        {
+            collision.gameObject.transform.Translate(speed * 6, 0, 0);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (cnt >= 3)
         {
-            if (collision.gameObject.tag == "Player")
+            if (collision.gameObject.tag == "Player" )
             {
-                //for(int i = 0; i < 5; i++)
-                //{
-                //    //transform.Translate(0, 1, 0);
-                //rigidbody2D.AddForce(transform.up * 100);
-
-                //}
                 if (rigidbody2D.linearVelocityY < maxwalkSpeed)
                 {
-                    rigidbody2D.AddForce(transform.up * 1000);
+                    rigidbody2D.AddForce(transform.up * 900);
                 }
+            }else if (collision.gameObject.tag == "frog")
+            {
+                //collision.gameObject.
             }
         }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        rigidbody2D.AddForce(transform.up * -100);
+        if(cnt >= 3)
+        {
+            rigidbody2D.AddForce(transform.up * -100);
+        }
     }
 }
