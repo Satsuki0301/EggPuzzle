@@ -4,7 +4,7 @@ public class BoxControll : MonoBehaviour
 {
     private int cnt = 0;
     private int count = 0;
-    private float speed = 0.01f;
+    private float speed = 0.05f;
     private PlayerControll playerControll;
     private Rigidbody2D rigidbody2D;
     private SpriteRenderer image;
@@ -95,7 +95,7 @@ public class BoxControll : MonoBehaviour
                 }
             }else if (collision.gameObject.tag == "frog")
             {
-                //collision.gameObject.
+                collision.GetComponent<Rigidbody2D>().AddForce(transform.up * 500);
             }
         }
     }
@@ -104,7 +104,10 @@ public class BoxControll : MonoBehaviour
     {
         if(cnt >= 3)
         {
-            rigidbody2D.AddForce(transform.up * -100);
+            if(collision.gameObject.tag == "Player")
+            {
+                rigidbody2D.AddForce(transform.up * -200);
+            }
         }
     }
 }
