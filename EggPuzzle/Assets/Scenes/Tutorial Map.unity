@@ -1842,7 +1842,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   box: {fileID: 7704399968903796928, guid: 6c1f2d4c5023f8d4e8b8c2481907455c, type: 3}
-  speed: 0.01
+  speed: 0.1
   work:
   - {fileID: 4744305237393580849, guid: 60b6896b518a0b640a787cf290269273, type: 3}
   - {fileID: 6373098203646138427, guid: 60b6896b518a0b640a787cf290269273, type: 3}
@@ -1941,7 +1941,7 @@ Transform:
   m_GameObject: {fileID: 1819976459}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.48, y: -3.19, z: 0}
+  m_LocalPosition: {x: -1.5, y: -3.2, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

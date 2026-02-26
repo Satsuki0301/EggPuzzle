@@ -50,4 +50,9 @@ public class Button : MonoBehaviour
         }
     }
 
+    public bool buttonFlg2()
+    {
+        return buttonFlg;
+    }
+
  }
