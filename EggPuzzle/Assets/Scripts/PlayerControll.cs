@@ -17,6 +17,9 @@ public class PlayerControll : MonoBehaviour
     [SerializeField] private Sprite stop;
     [SerializeField] private Sprite spon;
 
+    private int eggMax = 3;
+    private int eggSum = 0;
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         
@@ -58,23 +61,35 @@ public class PlayerControll : MonoBehaviour
             spriteRenderer.sprite = stop;
         }
 
-        //box生成
-        if (Input.GetKeyDown(KeyCode.LeftArrow))
+        if (eggMax > eggSum)
         {
-            CreateBox(-1, 0);
-        }
-        if (Input.GetKeyDown(KeyCode.RightArrow))
-        {
-            CreateBox(1, 0);
-        }
-        if (Input.GetKeyDown(KeyCode.UpArrow))
-        {
-            CreateBox(0, 1);
-        }
-        if (Input.GetKeyDown(KeyCode.DownArrow))
-        {
-            CreateBox(0, -1);
-        }
+            //box生成
+            if (Input.GetKeyDown(KeyCode.LeftArrow))
+            {
+                CreateBox(-1, 0);
+            }
+            else
+            if (Input.GetKeyDown(KeyCode.RightArrow))
+            {
+                CreateBox(1, 0);
+            }
+            else
+            if (Input.GetKeyDown(KeyCode.UpArrow))
+            {
+                Vector3 pos = gameObject.transform.position;
+                pos.y += 1;
+                Instantiate(box, pos, Quaternion.identity);
+                cnt++;
+                spriteRenderer.sprite = spon;
+                eggSum++;
+
+            }
+            else
+            if (Input.GetKeyDown(KeyCode.DownArrow))
+            {
+                CreateBox(0, -1);
+            }        }
+        
     }
 
     private void workMosyon()
@@ -91,6 +106,7 @@ public class PlayerControll : MonoBehaviour
         Instantiate(box, pos, Quaternion.identity);
         cnt++;
         spriteRenderer.sprite = spon;
+        eggSum++;
     }
 
     public int Setter()
