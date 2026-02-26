@@ -16,8 +16,8 @@ GameObject:
   - component: {fileID: 1858108752715750999}
   - component: {fileID: 5935679664287423128}
   m_Layer: 0
-  m_Name: Square
-  m_TagString: Flogs
+  m_Name: frogs
+  m_TagString: egg
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
