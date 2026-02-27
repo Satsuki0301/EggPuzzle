@@ -6,11 +6,8 @@ public class MenuControll : MonoBehaviour
 {
 
     [SerializeField] private GameObject MenuUI;
-    [SerializeField] private Button restartBtn;
-    [SerializeField] private Button endBtn;
-
-
     private bool isPaused = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,7 +24,7 @@ public class MenuControll : MonoBehaviour
         }
     }
 
-    public void TogglePause()
+    private void TogglePause()
     {
         if (isPaused)
         {
@@ -41,9 +38,6 @@ public class MenuControll : MonoBehaviour
 
     private void PauseGame()
     {
-        // ゲーム時間を停止
-        //Time.timeScale = 0f;
-
         // UIを表示
         MenuUI.SetActive(true);
 
@@ -51,24 +45,12 @@ public class MenuControll : MonoBehaviour
         isPaused = true;
     }
 
-    public void ResumeGame()
+    private void ResumeGame()
     {
-        // ゲーム時間を通常に戻す
-        //Time.timeScale = 1f;
-
         // UIを非表示
         MenuUI.SetActive(false);
 
         // ポーズ状態を更新
         isPaused = false;
-    }
-
-    public void RestartGame()
-    {
-        // ポーズ状態を更新
-        isPaused = false;
-
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-
     }
 }
