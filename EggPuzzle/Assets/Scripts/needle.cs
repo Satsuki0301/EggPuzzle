@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Needle : MonoBehaviour
 {
@@ -22,7 +23,8 @@ public class Needle : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            Destroy(player);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            //Destroy(player);
             //player.transform.position = Vector3.zero;
         }
     }
