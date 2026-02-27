@@ -5,20 +5,25 @@ public class BoxControll : MonoBehaviour
 {
     private int cnt = 0;
     private int count = 0;
+    //横移動
     private float speed = 0.05f;
+    //縦移動
+    private float speedup = 0.05f;
     private PlayerControll playerControll;
-    private Rigidbody2D rigidbody2D;
+    private Rigidbody2D Rigidbody2D;
     private SpriteRenderer image;
     [SerializeField] Sprite TadpoleImage;
     [SerializeField] Sprite FrogImage;
-    private float maxwalkSpeed = 1000f;
     private Boolean flag = true;
+    private Boolean flag2 = true;
 
+    //カエルの座標
+    Vector3 pos;
 
     void Start()
     {
         playerControll = GameObject.Find("Player").GetComponent<PlayerControll>();
-        rigidbody2D = GetComponent<Rigidbody2D>();
+        Rigidbody2D = GetComponent<Rigidbody2D>();
         image = gameObject.GetComponent<SpriteRenderer>();
         
     }
@@ -56,19 +61,21 @@ public class BoxControll : MonoBehaviour
         {
             Vector3 pos = gameObject.transform.position;
             pos.y += 0.1f;
+            pos.x -= 0.1f;
             gameObject.transform.position = pos;
             flag = false;
         }
-        
-        rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
+        Rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
         gameObject.tag = "tadpole";
         transform.Translate(speed, 0, 0);
     }
 
     private void Frog() {
         image.sprite = FrogImage;
-        rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
+        Rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
         gameObject.tag = "frog";
+        //カエルの座標取得
+        pos = this.gameObject.transform.position; 
 
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -79,8 +86,17 @@ public class BoxControll : MonoBehaviour
             {
                 speed *= -1;
             }
-            
         }
+
+        if (cnt == 3)
+        {
+            if (collision.gameObject.tag != "Tile")
+            {
+                //カエルの座標取得
+                pos = this.gameObject.transform.position;
+            }
+        }
+        
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -92,35 +108,52 @@ public class BoxControll : MonoBehaviour
                 collision.gameObject.transform.Translate(speed *1.2f, 0, 0);
             }
         }
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
         if (cnt >= 3)
         {
             //カエルにプレイヤーが当たったら
-            if (collision.gameObject.tag == "Player" )
+            if (collision.gameObject.tag == "Player")
             {
-                //ジャンプ
-                if (rigidbody2D.linearVelocityY < maxwalkSpeed)
+                if (flag2)
                 {
-                    rigidbody2D.AddForce(transform.up * 900);
+                    //カエルとプレイヤーを同時に上にあげる
+                    transform.Translate(0, speedup, 0);
+                    collision.gameObject.transform.Translate(0, speedup, 0);
+                    speedup += 0.005f;
+                    if (speedup >= 0.14)
+                    {
+                        flag2 = false;
+                    }
                 }
-            //カエルがカエルの頭に当たったら
-            }else if (collision.gameObject.tag == "frog")
-            {
-                collision.GetComponent<Rigidbody2D>().AddForce(transform.up * 500);
+                else
+                {
+                    //カエルとプレイヤーを同時に上にあげる
+                    transform.Translate(0, speedup, 0);
+                    collision.gameObject.transform.Translate(0, speedup, 0);
+                    speedup -= 0.005f;
+                    if (speedup <= 0.14)
+                    {
+                        flag2 = true;
+                    }
+                }
+
+
+
             }
         }
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        
+    }
+
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if(cnt >= 3)
+        if (cnt >= 3)
         {
-            if(collision.gameObject.tag == "Player")
+            if (collision.gameObject.tag == "Player")
             {
-                rigidbody2D.AddForce(transform.up * -200);
+                speedup = 0.05f;
             }
         }
     }

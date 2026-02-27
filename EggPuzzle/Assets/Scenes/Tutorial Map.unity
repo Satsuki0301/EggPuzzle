@@ -2368,6 +2368,7 @@ MonoBehaviour:
   - {fileID: 5763744951326180131, guid: 60b6896b518a0b640a787cf290269273, type: 3}
   stop: {fileID: -2070698592611176719, guid: 60b6896b518a0b640a787cf290269273, type: 3}
   spon: {fileID: 5300260782657724248, guid: 60b6896b518a0b640a787cf290269273, type: 3}
+  eggMax: 5
 --- !u!50 &1819976462
 Rigidbody2D:
   serializedVersion: 5
