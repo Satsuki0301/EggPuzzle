@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class ButtonControll : MonoBehaviour
 {
+
     public void StartBtn()
     {
         SceneManager.LoadScene("StageSelectScene");
@@ -23,7 +24,7 @@ public class ButtonControll : MonoBehaviour
         SceneManager.LoadScene("stage1");
     }
 
-    public void restartBtn()
+    public void RestartBtn()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 
@@ -43,7 +44,6 @@ public class ButtonControll : MonoBehaviour
 
     void Start()
     {
-        
     }
 
 
