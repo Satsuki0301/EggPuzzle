@@ -17,8 +17,6 @@ public class BoxControll : MonoBehaviour
     private Boolean flag = true;
     private Boolean flag2 = true;
 
-    //カエルの座標
-    Vector3 pos;
 
     void Start()
     {
@@ -74,8 +72,6 @@ public class BoxControll : MonoBehaviour
         image.sprite = FrogImage;
         Rigidbody2D.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
         gameObject.tag = "frog";
-        //カエルの座標取得
-        pos = this.gameObject.transform.position; 
 
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -87,16 +83,6 @@ public class BoxControll : MonoBehaviour
                 speed *= -1;
             }
         }
-
-        if (cnt == 3)
-        {
-            if (collision.gameObject.tag != "Tile")
-            {
-                //カエルの座標取得
-                pos = this.gameObject.transform.position;
-            }
-        }
-        
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -135,10 +121,34 @@ public class BoxControll : MonoBehaviour
                         flag2 = true;
                     }
                 }
-
-
-
             }
+            if (collision.gameObject.tag == "frog")
+            {
+                if (flag2)
+                {
+                    //カエルとプレイヤーを同時に上にあげる
+                    transform.Translate(0, speedup, 0);
+                    collision.gameObject.transform.Translate(0, speedup, 0);
+                    speedup += 0.005f;
+                    if (speedup >= 0.05)
+                    {
+                        flag2 = false;
+                    }
+                }
+                else
+                {
+                    //カエルとプレイヤーを同時に上にあげる
+                    transform.Translate(0, speedup, 0);
+                    collision.gameObject.transform.Translate(0, speedup, 0);
+                    speedup -= 0.005f;
+                    if (speedup <= 0.05)
+                    {
+                        flag2 = true;
+                    }
+                }
+            }
+
+
         }
     }
 
