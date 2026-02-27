@@ -1,4 +1,6 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerControll : MonoBehaviour
 {
@@ -19,6 +21,8 @@ public class PlayerControll : MonoBehaviour
 
     [SerializeField ]private int eggMax;
     private int eggSum = 0;
+
+    [SerializeField] private TextMeshProUGUI eggSumText;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -42,6 +46,12 @@ public class PlayerControll : MonoBehaviour
 
     void Update()
     {
+        //テキスト
+        eggSumText.text = (eggMax - eggSum).ToString();
+        if (this.gameObject.transform.position.y <= -10)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
         //横移動
         if (Input.GetKey(KeyCode.A))
         {
