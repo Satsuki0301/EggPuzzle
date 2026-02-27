@@ -22,8 +22,8 @@ public class Needle : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            //Destroy(player);
-            player.transform.position = Vector3.zero;
+            Destroy(player);
+            //player.transform.position = Vector3.zero;
         }
     }
 
