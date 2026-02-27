@@ -105,7 +105,7 @@ public class BoxControll : MonoBehaviour
                     transform.Translate(0, speedup, 0);
                     collision.gameObject.transform.Translate(0, speedup, 0);
                     speedup += 0.005f;
-                    if (speedup >= 0.14)
+                    if (speedup >= 0.21)
                     {
                         flag2 = false;
                     }
@@ -116,38 +116,12 @@ public class BoxControll : MonoBehaviour
                     transform.Translate(0, speedup, 0);
                     collision.gameObject.transform.Translate(0, speedup, 0);
                     speedup -= 0.005f;
-                    if (speedup <= 0.14)
+                    if (speedup <= 0.21)
                     {
                         flag2 = true;
                     }
                 }
             }
-            if (collision.gameObject.tag == "frog")
-            {
-                if (flag2)
-                {
-                    //カエルとプレイヤーを同時に上にあげる
-                    transform.Translate(0, speedup, 0);
-                    collision.gameObject.transform.Translate(0, speedup, 0);
-                    speedup += 0.005f;
-                    if (speedup >= 0.05)
-                    {
-                        flag2 = false;
-                    }
-                }
-                else
-                {
-                    //カエルとプレイヤーを同時に上にあげる
-                    transform.Translate(0, speedup, 0);
-                    collision.gameObject.transform.Translate(0, speedup, 0);
-                    speedup -= 0.005f;
-                    if (speedup <= 0.05)
-                    {
-                        flag2 = true;
-                    }
-                }
-            }
-
 
         }
     }

@@ -34,7 +34,7 @@ public class PlayerControll : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (Input.GetKey(KeyCode.Space) && rigid2D.linearVelocityY <= 0.01 && rigid2D.linearVelocityY >= -0.01)
+        if (Input.GetKey(KeyCode.Space) && rigid2D.linearVelocityY <= 0.001 && rigid2D.linearVelocityY >= -0.001)
         {
             rigid2D.AddForce(transform.up * 250);
         }
