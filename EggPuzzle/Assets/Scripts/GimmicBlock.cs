@@ -4,8 +4,8 @@ public class ClearBlock : MonoBehaviour
 {
     private Rigidbody2D rigid2D;
     private GameObject gimmickBlock;
-    private new SpriteRenderer renderer;
-    private new BoxCollider2D collider;
+    private SpriteRenderer SpriteRenderer { get; set; }
+    private BoxCollider2D BoxCollider2D;
     private bool gimmickFlg;
 
 
@@ -13,8 +13,8 @@ public class ClearBlock : MonoBehaviour
     {
         rigid2D = GetComponent<Rigidbody2D>();
         gimmickBlock = GameObject.Find("gimmickBlock");
-        collider = gimmickBlock.GetComponent<BoxCollider2D>();
-        collider.isTrigger = true;
+        //collider = gimmickBlock.GetComponent<BoxCollider2D>();
+        GetComponent<BoxCollider2D>().isTrigger = true;
     }
 
     // Update is called once per frame
@@ -28,13 +28,13 @@ public class ClearBlock : MonoBehaviour
 
         if (gimmickFlg == true)
         {
-            collider.isTrigger = true;
-            renderer.color = new Color32(0, 0, 0, 255);
+            GetComponent<BoxCollider2D>().isTrigger = true;
+            GetComponent<SpriteRenderer>().color = new Color32(255, 0, 0, 0);
         }
         else
         {
-            collider.isTrigger = false;
-            renderer.color = new Color32(0, 0, 0, 0);
+            GetComponent<BoxCollider2D>().isTrigger = false;
+            GetComponent<SpriteRenderer>().color = new Color32(255, 0, 0, 255);
         }
 
     }
